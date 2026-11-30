@@ -1,0 +1,123 @@
+{
+  "name": "Akansh Rawat",
+  "portfolioNotes": [
+    "The portfolio lists different years for BrewCrew and Vayora in different sections. If asked about their dates, mention that the published sections differ rather than choosing a single year."
+  ],
+  "personalDetails": {
+    "age": null,
+    "location": null
+  },
+  "education": {
+    "institution": "KIIT University, Bhubaneswar",
+    "program": "B.Tech in Computer Engineering with an AI & ML specialization",
+    "dates": "August 2024 to May 2028",
+    "coursework": [
+      "Object-oriented programming",
+      "Database management systems",
+      "Operating systems",
+      "Data structures and algorithms",
+      "Computer architecture"
+    ]
+  },
+  "currentStatus": "Studying Computer Engineering with an AI & ML specialization at KIIT University and researching AI agents with a computer networks professor.",
+  "skills": [
+    "Full-stack development",
+    "UI/UX design",
+    "AWS cloud",
+    "AI and machine learning",
+    "Data structures and algorithms"
+  ],
+  "programmingLanguages": [
+    "Java",
+    "C",
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "SQL"
+  ],
+  "frameworksAndTools": [
+    "Next.js",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "AWS S3",
+    "Git",
+    "GitHub",
+    "Visual Studio Code",
+    "Figma",
+    "Canva",
+    "OpenWeatherMap API"
+  ],
+  "projects": [
+    {
+      "name": "BrewCrew",
+      "description": "India coffee community platform for café discovery and community. Akansh led UI/UX and frontend.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "AWS S3"
+      ],
+      "period": "2025"
+    },
+    {
+      "name": "Vayora",
+      "description": "Real-time weather search app built with vanilla JavaScript and the OpenWeatherMap API.",
+      "technologies": [
+        "JavaScript",
+        "OpenWeatherMap API"
+      ],
+      "period": "2026"
+    },
+    {
+      "name": "Personal Portfolio",
+      "description": "Responsive hand-coded portfolio website built without frameworks.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "period": "2024"
+    }
+  ],
+  "experience": [
+    {
+      "organization": "BrewCrew Club",
+      "period": "2026 to present",
+      "details": "Co-founded the community platform and led UI/UX and frontend."
+    },
+    {
+      "organization": "Vayora",
+      "period": "2025",
+      "details": "Built a real-time weather app."
+    },
+    {
+      "organization": "Independent projects",
+      "period": "Ongoing"
+    }
+  ],
+  "achievements": [
+    "AWS Academy Graduate credential in Cloud Foundations after 20 hours of coursework (March 2026)",
+    "Smart India Hackathon 2025 participant",
+    "Karate black belt"
+  ],
+  "interests": [
+    "AI and AI agent research",
+    "Human-computer interaction",
+    "Interface design",
+    "Cloud systems",
+    "Music",
+    "Visual culture",
+    "Karate",
+    "Hackathons",
+    "Open-source work"
+  ],
+  "contact": {
+    "email": "akanshrawat.in@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/akansh-rawat/",
+    "github": "https://github.com/wakkawakka3",
+    "x": "https://x.com/_akanshrawat"
+  }
+}

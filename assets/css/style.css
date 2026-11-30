@@ -1022,9 +1022,6 @@ body.resume-open {
     bottom: 20px;
   }
 
-  .resume-hire-note {
-    display: none;
-  }
 }
 
 /* --- Home: Work Section (Selected Projects) --- */
@@ -2004,6 +2001,10 @@ body.resume-open {
 @media (max-width: 900px) {
   .topbar {
     padding: 0 24px;
+  }
+
+  .links-row .resume-hire-note {
+    display: none;
   }
 
   .project-previews {
