@@ -290,7 +290,7 @@
   });
 
   const revealTargets = document.querySelectorAll(
-    ".intro-list li, .detail-row, .links-row, .about-intro, .about-gallery, .questions-section, .preview-card, .question-item"
+    ".intro-list li, .links-row, .about-intro, .about-gallery, .questions-section, .preview-card, .question-item"
   );
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {

@@ -582,43 +582,6 @@ button:focus-visible {
   font-weight: 500;
 }
 
-/* --- Home: Detail / Interests Row --- */
-.detail-row {
-  width: 100%;
-  max-width: 720px;
-  margin: 32px auto 0;
-  padding: 22px 24px;
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 34px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.58;
-}
-
-.interest-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: #7d8084;
-  font-size: 9.5px;
-  line-height: 2;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-}
-
-.interest-list strong {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.about-copy {
-  margin: 0;
-  color: #696e73;
-  line-height: 1.58;
-}
-
 /* --- Home: Links Row --- */
 .links-row {
   width: 100%;
@@ -1217,113 +1180,11 @@ body.resume-open {
   }
 }
 
-.cup {
-  width: 58px;
-  height: 48px;
-  border: 1px solid #9caaaf;
-  border-radius: 5px 5px 19px 19px;
-  background: rgba(199, 211, 210, 0.32);
-  position: relative;
-}
-
-.cup::after {
-  content: "";
-  position: absolute;
-  right: -17px;
-  top: 12px;
-  width: 16px;
-  height: 20px;
-  border: 1px solid #9caaaf;
-  border-left: 0;
-  border-radius: 0 12px 12px 0;
-}
-
-.cup span {
-  position: absolute;
-  left: 12px;
-  bottom: 8px;
-  width: 34px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(126, 153, 154, 0.28);
-  filter: blur(1px);
-}
-
-.brew-art p {
-  position: absolute;
-  bottom: 18px;
-  margin: 0;
-  color: #90979a;
-  font-size: 9px;
-}
-
 .weather-art {
   display: grid;
   place-items: center;
   padding: 20px;
   background: linear-gradient(135deg, #edf3f4, #fafafa);
-}
-
-.weather-art .sun {
-  position: absolute;
-  right: 56px;
-  top: 40px;
-  width: 68px;
-  height: 68px;
-  border: 1px solid #bfc8ca;
-  border-radius: 50%;
-  box-shadow: 0 0 0 12px rgba(207, 216, 217, 0.18);
-}
-
-.weather-art .cloud {
-  position: absolute;
-  left: 56px;
-  bottom: 60px;
-  width: 140px;
-  height: 38px;
-  border: 1px solid #aeb6b8;
-  border-radius: 50px;
-  background: #fafafa;
-}
-
-.weather-art .cloud::before,
-.weather-art .cloud::after {
-  content: "";
-  position: absolute;
-  border: 1px solid #aeb6b8;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
-  background: #fafafa;
-}
-
-.weather-art .cloud::before {
-  left: 24px;
-  bottom: 18px;
-  width: 50px;
-  height: 32px;
-}
-
-.weather-art .cloud::after {
-  right: 20px;
-  bottom: 16px;
-  width: 40px;
-  height: 24px;
-}
-
-.weather-art p {
-  position: absolute;
-  left: 20px;
-  bottom: 12px;
-  margin: 0;
-  color: #6d7477;
-  font-size: 16px;
-  line-height: 1.2;
-}
-
-.weather-art p span {
-  display: block;
-  font-size: 8px;
-  color: #9a9da0;
 }
 
 .blank-art {
@@ -1344,7 +1205,7 @@ body.resume-open {
   transform: rotate(-3deg);
 }
 
-/* --- About Page: Symmetrical 632px Container matching Home Page --- */
+/* --- About Page --- */
 .about-page {
   width: 100%;
   max-width: 840px;
@@ -1429,47 +1290,6 @@ body.resume-open {
   transform: scale(1.02);
 }
 
-.about-section {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 48px;
-  margin: 0 0 56px;
-}
-
-.about-section h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.about-section .copy {
-  color: var(--text-secondary);
-  font-size: 13.5px;
-  line-height: 1.62;
-}
-
-.about-section .copy p {
-  margin: 0 0 20px;
-}
-
-.about-section .copy p:last-child {
-  margin-bottom: 0;
-}
-
-.about-section .copy a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  transition: color 160ms ease;
-}
-
-.about-section .copy a:hover {
-  color: var(--blue);
-}
-
 .experience-list {
   margin: 0;
   padding: 0;
@@ -1496,76 +1316,6 @@ body.resume-open {
   font-size: 11px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-
-/* --- About Page: Experience --- */
-.experience-section {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  align-items: start;
-  margin: 0 0 64px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-}
-
-.experience-section h2 {
-  margin: 0;
-  padding-top: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.experience-list article {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: 24px;
-  min-height: 96px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.experience-company {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #62666a;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.experience-company i {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
-  background: var(--paper);
-  transform: rotate(45deg) scale(0.75);
-}
-
-.experience-role {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: #62666a;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.experience-role strong {
-  font-weight: 500;
-}
-
-.experience-role time {
-  margin-bottom: 12px;
-  color: #9a9da0;
-  font-size: 11px;
-}
-
-.experience-role time:last-child {
-  margin-bottom: 0;
 }
 
 /* --- About Page: Questions Accordion --- */
@@ -1724,7 +1474,6 @@ body.resume-open {
 
 .reveal,
 .intro-list li,
-.detail-row,
 .links-row,
 .about-intro,
 .about-gallery,
@@ -1739,7 +1488,6 @@ body.resume-open {
 
 .reveal.is-visible,
 .intro-list li.is-visible,
-.detail-row.is-visible,
 .links-row.is-visible,
 .about-intro.is-visible,
 .about-gallery.is-visible,
@@ -2084,7 +1832,6 @@ body.resume-open {
   }
 
   .intro,
-  .detail-row,
   .links-row,
   .about-page,
   .error-page {
@@ -2104,16 +1851,6 @@ body.resume-open {
 
   .intro-list .number {
     font-size: 11px;
-  }
-
-  .detail-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 44px;
-  }
-
-  .interest-list {
-    margin-bottom: 8px;
   }
 
   .links-row {
@@ -2160,28 +1897,8 @@ body.resume-open {
     height: 260px;
   }
 
-  .about-section {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 36px;
-  }
-
   .questions-section {
     grid-template-columns: 1fr;
-  }
-
-  .experience-section {
-    grid-template-columns: 1fr;
-    margin-bottom: 48px;
-  }
-
-  .experience-section h2 {
-    padding: 0 0 18px;
-  }
-
-  .experience-list article {
-    grid-template-columns: 1fr 1fr;
-    min-height: 86px;
   }
 
   .questions-label {

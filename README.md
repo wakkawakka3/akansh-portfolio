@@ -1,22 +1,20 @@
-# Portfolio Website
+# Akansh Rawat — Portfolio
 
-Akansh Rawat - Personal Portfolio
-This is my clean, modern, and fully responsive personal portfolio website showcasing my work, skills, projects and contact information.
+A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript.
 
-Tech Stack Used:
-HTML5
-CSS
-JavaScript
+Live site: <https://wakkawakka3.github.io/akansh-portfolio/>
 
-Live Site: http://wakkawakka3.github.io/akansh-portfolio/
+## Project structure
 
-## Akansh AI backend
+- `index.html`, `about.html`, and `404.html` contain the site pages.
+- `assets/css/style.css` holds the shared portfolio styles.
+- `assets/css/profile-desktop.css` styles the `@akansh` desktop.
+- `assets/js/script.js` handles site interactions.
+- `assets/js/profile-desktop.js` builds the desktop, apps, and terminal.
+- `assets/images/` contains the mascot, project, and photo assets.
 
-The portfolio assistant uses a Node.js/Express backend and the Google Gemini API. The API key belongs only in `chatbot/backend/.env`; never add it to frontend files.
+## `@akansh` desktop
 
-1. In `chatbot/backend`, copy `.env.example` to `.env` and set `GEMINI_API_KEY`.
-2. Run `npm install`, then `npm start`.
-3. Open `http://127.0.0.1:3000` to use the portfolio and chat on the same origin.
-4. Run `npm test` from `chatbot/backend` for backend validation tests.
+The bottom-right mascot opens a public file desktop with Photos, Posters, `me.md`, and a local command terminal. The terminal supports `help`, `ls`/`dir`, `open <folder>`, `whoami`, `education`, `role`, `jobs`/`experience`, `projects`, `echo <text>`, and `clear`/`cls`. Commands run locally in the browser.
 
-The frontend API base URL is in `assets/js/assistant-config.js`. Keep it empty for same-origin hosting, or set it to the deployed backend origin when the static GitHub Pages site and backend are hosted separately. Configure the matching site origin in the backend's `ALLOWED_ORIGINS`.
+The site is hosted as static files on GitHub Pages, so anything added to Photos or Posters is public. Add image files under `assets/images/` and update the corresponding entries in `assets/js/profile-desktop.js`.
