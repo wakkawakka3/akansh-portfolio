@@ -28,16 +28,44 @@
   launcher.appendChild(mascotMarkup("profile-launcher-mascot"));
   document.body.appendChild(launcher);
 
-  const folderIcon = (blue = false, terminal = false) => `
+  const folderIcon = (terminal = false) => `
     <span class="profile-desktop-glyph" aria-hidden="true">
       <svg viewBox="0 0 84 64">
-        <path fill="${blue ? "#078ed6" : "#008fe3"}" d="M5 9c0-3 2-5 5-5h22l8 8h34c3 0 5 2 5 5v8H5z"/>
-        <path fill="${blue ? "#139ee7" : "#079be9"}" d="M4 20c0-3 2-5 5-5h66c3 0 5 2 5 5v34c0 3-2 5-5 5H9c-3 0-5-2-5-5z"/>
-        <path fill="${blue ? "#0790dc" : "#0788d0"}" d="M5 25h74v29c0 3-2 5-5 5H10c-3 0-5-2-5-5z"/>
+        <path fill="#008fe3" d="M5 9c0-3 2-5 5-5h22l8 8h34c3 0 5 2 5 5v8H5z"/>
+        <path fill="#079be9" d="M4 20c0-3 2-5 5-5h66c3 0 5 2 5 5v34c0 3-2 5-5 5H9c-3 0-5-2-5-5z"/>
+        <path fill="#0788d0" d="M5 25h74v29c0 3-2 5-5 5H10c-3 0-5-2-5-5z"/>
         <path fill="#fff" fill-opacity=".12" d="M9 19h65c3 0 5 2 5 5H5c0-3 1-5 4-5z"/>
       </svg>
       ${terminal ? '<span class="profile-terminal-badge">›_</span>' : ""}
     </span>`;
+
+  const imageFolderIcon = (sources) => `
+    <span class="profile-image-folder-icon" aria-hidden="true">
+      <svg class="profile-image-folder-shell" viewBox="0 0 84 64">
+        <path fill="#008fe3" d="M5 9c0-3 2-5 5-5h22l8 8h34c3 0 5 2 5 5v8H5z"/>
+        <path fill="#079be9" d="M4 20c0-3 2-5 5-5h66c3 0 5 2 5 5v34c0 3-2 5-5 5H9c-3 0-5-2-5-5z"/>
+        <path fill="#fff" fill-opacity=".12" d="M9 19h65c3 0 5 2 5 5H5c0-3 1-5 4-5z"/>
+      </svg>
+      <span class="profile-image-folder-stack">
+        ${sources.map((source, index) => `
+          <img class="profile-image-folder-preview profile-image-folder-preview--${["back", "middle", "front"][index]}" src="${source}" alt="" />
+        `).join("")}
+      </span>
+      <svg class="profile-image-folder-front" viewBox="0 0 84 64">
+        <path fill="#0788d0" d="M5 25h74v29c0 3-2 5-5 5H10c-3 0-5-2-5-5z"/>
+      </svg>
+    </span>`;
+
+  const photoFolderIcon = imageFolderIcon([
+    "assets/images/moment-01.jpg",
+    "assets/images/moment-02.jpg",
+    "assets/images/moment-03.jpg"
+  ]);
+  const artworkFolderIcon = imageFolderIcon([
+    "assets/images/moment-02.jpg",
+    "assets/images/poster-joji.jpeg",
+    "assets/images/poster-eminem.jpeg"
+  ]);
 
   const fileIcon = `
     <span class="profile-file-icon" aria-hidden="true">
@@ -56,11 +84,12 @@
       S: ["01111", "11000", "11000", "01110", "00011", "00011", "11110"],
       H: ["11011", "11011", "11011", "11111", "11011", "11011", "11011"]
     };
-    const blocks = [...word].map((character, characterIndex) =>
-      glyphs[character].map((row, y) => [...row].map((pixel, x) =>
-        pixel === "1" ? `<rect x="${characterIndex * 6 + x + 0.12}" y="${y + 0.08}" width="0.76" height="0.84"/>` : ""
-      ).join("")).join("")
-    ).join("");
+    const blocks = [...word].map((character, characterIndex) => {
+      return glyphs[character].map((row, y) => [...row].map((pixel, x) => {
+        if (pixel !== "1") return "";
+        return `<rect x="${characterIndex * 6 + x + 0.12}" y="${y + 0.08}" width="0.76" height="0.84"/>`;
+      }).join("")).join("");
+    }).join("");
     return `<svg class="profile-terminal-wordmark" viewBox="0 0 ${word.length * 6 - 1} 7" role="img" aria-label="${word}"><g fill="currentColor">${blocks}</g></svg>`;
   };
 
@@ -76,9 +105,9 @@
         </header>
         <div class="profile-desktop-screen">
           <div class="profile-desktop-icons" aria-label="Workspace items">
-            <button class="profile-desktop-icon" type="button" data-app="terminal">${folderIcon(false, true)}<span>terminal</span></button>
-            <button class="profile-desktop-icon" type="button" data-app="photos">${folderIcon()}<span>photos</span></button>
-            <button class="profile-desktop-icon" type="button" data-app="posters">${folderIcon()}<span>posters</span></button>
+            <button class="profile-desktop-icon" type="button" data-app="terminal">${folderIcon(true)}<span>terminal</span></button>
+            <button class="profile-desktop-icon" type="button" data-app="photos">${photoFolderIcon}<span>photos</span></button>
+            <button class="profile-desktop-icon" type="button" data-app="artworks">${artworkFolderIcon}<span>artworks</span></button>
             <button class="profile-desktop-icon" type="button" data-app="about">${fileIcon}<span>me.md</span></button>
           </div>
           <section class="profile-app-window" aria-labelledby="profile-app-title" hidden>
@@ -109,23 +138,31 @@
   let previousFocus = null;
   let appTrigger = null;
   let closeTimeout = 0;
+  let lightbox = null;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  let lightboxTrigger = null;
+  let lightboxZoom = 100;
 
   const views = {
     photos: {
       title: "photos",
       content: `
         <div class="profile-photos">
-          <div class="profile-gallery" aria-label="Photo gallery">
-            <img src="assets/images/moment-01.jpg" alt="Photo from Akansh’s portfolio, 1" draggable="false" />
-            <img src="assets/images/moment-02.jpg" alt="Photo from Akansh’s portfolio, 2" draggable="false" />
-            <img src="assets/images/moment-03.jpg" alt="Photo from Akansh’s portfolio, 3" draggable="false" />
+          <div class="profile-gallery profile-photos-gallery" aria-label="Photo gallery">
+            <img src="assets/images/moment-01.jpg" alt="Photo from Akansh’s portfolio, 1" draggable="false" tabindex="0" role="button" aria-label="Open full-size photo 1" />
+            <img src="assets/images/moment-02.jpg" alt="Photo from Akansh’s portfolio, 2" draggable="false" tabindex="0" role="button" aria-label="Open full-size photo 2" />
+            <img src="assets/images/moment-03.jpg" alt="Photo from Akansh’s portfolio, 3" draggable="false" tabindex="0" role="button" aria-label="Open full-size photo 3" />
           </div>
         </div>`
     },
-    posters: {
-      title: "posters",
+    artworks: {
+      title: "artworks",
       content: `
-        <div class="profile-empty-state"><span aria-hidden="true">▧</span><p>No posters posted yet.</p></div>`
+        <div class="profile-gallery profile-artworks" aria-label="Artwork gallery">
+          <img src="assets/images/poster-eminem.jpeg" alt="Eminem poster for The Death of Slim Shady (Coup de Grâce)" draggable="false" tabindex="0" role="button" aria-label="Open full-size artwork 1" />
+          <img src="assets/images/poster-joji.jpeg" alt="Joji music poster" draggable="false" tabindex="0" role="button" aria-label="Open full-size artwork 2" />
+        </div>`
     },
     about: {
       title: "me.md",
@@ -208,14 +245,14 @@
         const [command, ...args] = commandLine.match(/"[^"]*"|'[^']*'|\S+/g) || [];
         const normalizedCommand = command.toLowerCase();
         const argument = args.join(" ").replace(/^["']|["']$/g, "").toLowerCase();
-        const folders = ["photos", "posters", "me.md", "about", "terminal"];
+        const folders = ["photos", "artworks", "me.md", "about", "terminal"];
 
         if (["clear", "cls"].includes(normalizedCommand)) {
           output.replaceChildren();
         } else if (normalizedCommand === "help" || normalizedCommand === "?") {
           appendTerminalLine(output, "Commands: help, ls, open <folder>, whoami, education, role, jobs, projects, echo <text>, clear");
         } else if (["ls", "dir"].includes(normalizedCommand)) {
-          appendTerminalLine(output, "photos  posters  me.md  terminal");
+          appendTerminalLine(output, "photos  artworks  me.md  terminal");
         } else if (normalizedCommand === "whoami") {
           appendTerminalLine(output, "@akansh — developer, designer, and Computer Engineering student.");
         } else if (normalizedCommand === "education") {
@@ -239,6 +276,105 @@
       });
       window.setTimeout(() => input.focus(), 0);
     }
+
+  };
+
+  const renderLightbox = () => {
+    if (!lightbox || !lightboxImages.length) return;
+    const activeImage = lightboxImages[lightboxIndex];
+    const preview = lightbox.querySelector(".profile-lightbox-image");
+    const previousPreview = lightbox.querySelector(".profile-lightbox-neighbor--previous");
+    const nextPreview = lightbox.querySelector(".profile-lightbox-neighbor--next");
+    const previousImage = lightboxImages[lightboxIndex - 1];
+    const nextImage = lightboxImages[lightboxIndex + 1];
+
+    preview.src = activeImage.currentSrc || activeImage.src;
+    preview.alt = activeImage.alt;
+    preview.style.transform = `scale(${lightboxZoom / 100})`;
+    lightbox.querySelector(".profile-lightbox-count").textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    lightbox.querySelector(".profile-lightbox-zoom-value").textContent = `${lightboxZoom}%`;
+    lightbox.querySelector(".profile-lightbox-previous").hidden = !previousImage;
+    lightbox.querySelector(".profile-lightbox-next").hidden = !nextImage;
+
+    [[previousPreview, previousImage], [nextPreview, nextImage]].forEach(([element, image]) => {
+      if (!image) {
+        element.removeAttribute("src");
+        element.hidden = true;
+        return;
+      }
+      element.src = image.currentSrc || image.src;
+      element.alt = "";
+      element.hidden = false;
+    });
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.remove();
+    lightbox = null;
+    lightboxImages = [];
+    lightboxIndex = 0;
+    const trigger = lightboxTrigger;
+    lightboxTrigger = null;
+    trigger?.focus();
+  };
+
+  const openLightbox = (images, index, trigger) => {
+    lightboxImages = images;
+    lightboxIndex = index;
+    lightboxZoom = 100;
+    lightboxTrigger = trigger;
+    lightbox = document.createElement("div");
+    lightbox.className = "profile-lightbox";
+    lightbox.setAttribute("role", "group");
+    lightbox.setAttribute("aria-label", "Full-size image viewer");
+    lightbox.innerHTML = `
+      <button class="profile-lightbox-close" type="button" aria-label="Close image viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+      </button>
+      <button class="profile-lightbox-nav profile-lightbox-previous" type="button" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <div class="profile-lightbox-stage">
+        <img class="profile-lightbox-neighbor profile-lightbox-neighbor--previous" alt="" />
+        <img class="profile-lightbox-image" alt="" />
+        <img class="profile-lightbox-neighbor profile-lightbox-neighbor--next" alt="" />
+      </div>
+      <button class="profile-lightbox-nav profile-lightbox-next" type="button" aria-label="Next image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <footer class="profile-lightbox-footer">
+        <span class="profile-lightbox-count"></span>
+        <div class="profile-lightbox-zoom" aria-label="Image zoom controls">
+          <button type="button" class="profile-lightbox-zoom-out" aria-label="Zoom out">−</button>
+          <span class="profile-lightbox-zoom-value"></span>
+          <button type="button" class="profile-lightbox-zoom-in" aria-label="Zoom in">+</button>
+        </div>
+      </footer>`;
+    desktopDialog.appendChild(lightbox);
+
+    const changeImage = (direction) => {
+      lightboxIndex = Math.max(0, Math.min(lightboxImages.length - 1, lightboxIndex + direction));
+      lightboxZoom = 100;
+      renderLightbox();
+    };
+    const closeButton = lightbox.querySelector(".profile-lightbox-close");
+    lightbox.querySelector(".profile-lightbox-previous").addEventListener("click", () => changeImage(-1));
+    lightbox.querySelector(".profile-lightbox-next").addEventListener("click", () => changeImage(1));
+    lightbox.querySelector(".profile-lightbox-zoom-out").addEventListener("click", () => {
+      lightboxZoom = Math.max(100, lightboxZoom - 50);
+      renderLightbox();
+    });
+    lightbox.querySelector(".profile-lightbox-zoom-in").addEventListener("click", () => {
+      lightboxZoom = Math.min(250, lightboxZoom + 50);
+      renderLightbox();
+    });
+    closeButton.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    renderLightbox();
+    closeButton.focus();
   };
 
   const openDesktop = () => {
@@ -274,6 +410,21 @@
   launcher.addEventListener("click", openDesktop);
   overlay.querySelector(".profile-desktop-close").addEventListener("click", closeDesktop);
   overlay.querySelector(".profile-app-home").addEventListener("click", closeApp);
+  appContent.addEventListener("click", (event) => {
+    if (!(event.target instanceof HTMLImageElement)) return;
+    const gallery = event.target.closest(".profile-gallery");
+    if (!gallery) return;
+    const images = [...gallery.querySelectorAll("img")];
+    openLightbox(images, images.indexOf(event.target), event.target);
+  });
+  appContent.addEventListener("keydown", (event) => {
+    if (!(event.target instanceof HTMLImageElement) || !event.target.matches(".profile-gallery img")) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    const gallery = event.target.closest(".profile-gallery");
+    const images = [...gallery.querySelectorAll("img")];
+    openLightbox(images, images.indexOf(event.target), event.target);
+  });
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) closeDesktop();
     const icon = event.target.closest("[data-app]");
@@ -282,13 +433,32 @@
 
   document.addEventListener("keydown", (event) => {
     if (overlay.hidden) return;
+    if (lightbox) {
+      if (event.key === "Escape") {
+        closeLightbox();
+        return;
+      }
+      if (event.key === "ArrowLeft" && lightboxIndex > 0) {
+        lightboxIndex -= 1;
+        lightboxZoom = 100;
+        renderLightbox();
+        return;
+      }
+      if (event.key === "ArrowRight" && lightboxIndex < lightboxImages.length - 1) {
+        lightboxIndex += 1;
+        lightboxZoom = 100;
+        renderLightbox();
+        return;
+      }
+    }
     if (event.key === "Escape") {
       if (!appWindow.hidden) closeApp();
       else closeDesktop();
       return;
     }
     if (event.key === "Tab") {
-      const focusable = [...overlay.querySelectorAll("button:not(:disabled), input:not(:disabled), a[href]")]
+      const focusScope = lightbox || overlay;
+      const focusable = [...focusScope.querySelectorAll("button:not(:disabled), input:not(:disabled), a[href]")]
         .filter((element) => element.getClientRects().length > 0);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];

@@ -1472,7 +1472,6 @@ body.resume-open {
   text-underline-offset: 3px;
 }
 
-.reveal,
 .intro-list li,
 .links-row,
 .about-intro,
@@ -1486,7 +1485,6 @@ body.resume-open {
     transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible,
 .intro-list li.is-visible,
 .links-row.is-visible,
 .about-intro.is-visible,

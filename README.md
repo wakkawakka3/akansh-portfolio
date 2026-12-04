@@ -15,6 +15,6 @@ Live site: <https://wakkawakka3.github.io/akansh-portfolio/>
 
 ## `@akansh` desktop
 
-The bottom-right mascot opens a public file desktop with Photos, Posters, `me.md`, and a local command terminal. The terminal supports `help`, `ls`/`dir`, `open <folder>`, `whoami`, `education`, `role`, `jobs`/`experience`, `projects`, `echo <text>`, and `clear`/`cls`. Commands run locally in the browser.
+The bottom-right mascot opens a public file desktop with Photos, Artworks, `me.md`, and a local command terminal. The terminal supports `help`, `ls`/`dir`, `open <folder>`, `whoami`, `education`, `role`, `jobs`/`experience`, `projects`, `echo <text>`, and `clear`/`cls`. Commands run locally in the browser.
 
-The site is hosted as static files on GitHub Pages, so anything added to Photos or Posters is public. Add image files under `assets/images/` and update the corresponding entries in `assets/js/profile-desktop.js`.
+The site is hosted as static files on GitHub Pages, so anything added to Photos or Artworks is public. Add image files under `assets/images/` and update the corresponding entries in `assets/js/profile-desktop.js`.
