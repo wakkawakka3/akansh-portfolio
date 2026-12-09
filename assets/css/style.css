@@ -1128,7 +1128,8 @@ body.resume-open {
 /* --- Project Card Art --- */
 .brew-art,
 .weather-art,
-.blank-art {
+.blank-art,
+.nutrition-art {
   flex: 1;
   position: relative;
 }
@@ -1145,7 +1146,8 @@ body.resume-open {
 }
 
 .brew-art img,
-.weather-art img {
+.weather-art img,
+.nutrition-art img {
   max-width: 76%;
   max-height: 70%;
   width: auto;
@@ -1156,7 +1158,8 @@ body.resume-open {
 }
 
 .preview-card:hover .brew-art img,
-.preview-card:hover .weather-art img {
+.preview-card:hover .weather-art img,
+.preview-card:hover .nutrition-art img {
   transform: scale(1.055) rotate(-0.5deg);
   filter: saturate(1.04);
 }
@@ -1175,6 +1178,7 @@ body.resume-open {
   .project-meta,
   .brew-art img,
   .weather-art img,
+  .nutrition-art img,
   .blank-art span {
     transition-duration: 1ms;
   }
@@ -1185,6 +1189,13 @@ body.resume-open {
   place-items: center;
   padding: 20px;
   background: linear-gradient(135deg, #edf3f4, #fafafa);
+}
+
+.nutrition-art {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #eef4ed, #fafaf7);
 }
 
 .blank-art {

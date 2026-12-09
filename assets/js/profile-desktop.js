@@ -262,7 +262,7 @@
         } else if (["jobs", "experience"].includes(normalizedCommand)) {
           appendTerminalLine(output, "Open to work. BrewCrew Club — UI/UX and frontend (2026–present); Vayora — developer (2025).");
         } else if (normalizedCommand === "projects") {
-          appendTerminalLine(output, "BrewCrew Club · Vayora");
+          appendTerminalLine(output, "NutriLens AI · BrewCrew Club · Vayora");
         } else if (normalizedCommand === "echo") {
           appendTerminalLine(output, args.join(" ").replace(/^["']|["']$/g, ""));
         } else if (normalizedCommand === "open" && folders.includes(argument)) {
